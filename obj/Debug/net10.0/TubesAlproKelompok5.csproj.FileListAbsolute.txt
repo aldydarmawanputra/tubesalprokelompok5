@@ -1,0 +1,14 @@
+C:\Aldy\ALDY-SI\TubesAlproKelompok5\bin\Debug\net10.0\TubesAlproKelompok5.exe
+C:\Aldy\ALDY-SI\TubesAlproKelompok5\bin\Debug\net10.0\TubesAlproKelompok5.deps.json
+C:\Aldy\ALDY-SI\TubesAlproKelompok5\bin\Debug\net10.0\TubesAlproKelompok5.runtimeconfig.json
+C:\Aldy\ALDY-SI\TubesAlproKelompok5\bin\Debug\net10.0\TubesAlproKelompok5.dll
+C:\Aldy\ALDY-SI\TubesAlproKelompok5\bin\Debug\net10.0\TubesAlproKelompok5.pdb
+C:\Aldy\ALDY-SI\TubesAlproKelompok5\obj\Debug\net10.0\TubesAlproKelompok5.GeneratedMSBuildEditorConfig.editorconfig
+C:\Aldy\ALDY-SI\TubesAlproKelompok5\obj\Debug\net10.0\TubesAlproKelompok5.AssemblyInfoInputs.cache
+C:\Aldy\ALDY-SI\TubesAlproKelompok5\obj\Debug\net10.0\TubesAlproKelompok5.AssemblyInfo.cs
+C:\Aldy\ALDY-SI\TubesAlproKelompok5\obj\Debug\net10.0\TubesAlproKelompok5.csproj.CoreCompileInputs.cache
+C:\Aldy\ALDY-SI\TubesAlproKelompok5\obj\Debug\net10.0\TubesAlproKelompok5.dll
+C:\Aldy\ALDY-SI\TubesAlproKelompok5\obj\Debug\net10.0\refint\TubesAlproKelompok5.dll
+C:\Aldy\ALDY-SI\TubesAlproKelompok5\obj\Debug\net10.0\TubesAlproKelompok5.pdb
+C:\Aldy\ALDY-SI\TubesAlproKelompok5\obj\Debug\net10.0\TubesAlproKelompok5.genruntimeconfig.cache
+C:\Aldy\ALDY-SI\TubesAlproKelompok5\obj\Debug\net10.0\ref\TubesAlproKelompok5.dll
