@@ -8,619 +8,845 @@
 // 5. Farrel Ardhiansyah Putra (11001260078)
 #nullable disable
 using System;
-using System.Globalization;
 
-class Data
+// Class untuk data layanan
+class Layanan
 {
   public string kode_0905;
   public string nama_0905;
-}
-
-class Layanan : Data
-{
   public double tarif_0905;
   public string deskripsi_0905;
 }
 
-class Member : Data
+// Class untuk data member
+class Member
 {
+  public string kode_0905;
+  public string nama_0905;
   public string telepon_0905;
 }
 
-class Promo : Data
+// Class untuk data promo
+class Promo
 {
+  public string kode_0905;
   public double diskon_0905;
-  public DateTime berlaku_0905;
 }
 
-class Pembayaran : Data
+// Class untuk metode pembayaran
+class Pembayaran
 {
+  public string kode_0905;
+  public string nama_0905;
   public string langkah_0905;
 }
 
-class Transaksi : Data
+// Class untuk data transaksi
+class Transaksi
 {
+  public string kode_0905;
+  public string nama_0905;
   public string layanan_0905;
   public string pembayaran_0905;
-  public double jarak_0905, hargaAwal_0905, diskon_0905, total_0905;
+  public double jarak_0905;
+  public double hargaAwal_0905;
+  public double diskon_0905;
+  public double total_0905;
 }
 
 class Program
 {
+  // Array untuk menyimpan data, masing-masing maksimal 100
   static Layanan[] daftarLayanan_0905 = new Layanan[100];
   static Member[] daftarMember_0905 = new Member[100];
   static Promo[] daftarPromo_0905 = new Promo[100];
-  static Transaksi[] daftarTransaksi_0905 = new Transaksi[100];
-  static int jumlahLayanan_0905, jumlahMember_0905, jumlahPromo_0905, jumlahTransaksi_0905;
-  static int nomorTransaksi_0905 = 1;
   static Pembayaran[] daftarPembayaran_0905 = new Pembayaran[100];
-  static int jumlahPembayaran_0905;
+  static Transaksi[] daftarTransaksi_0905 = new Transaksi[100];
 
+  // Jumlah data yang sudah terisi di tiap array
+  static int jumlahLayanan_0905 = 0;
+  static int jumlahMember_0905 = 0;
+  static int jumlahPromo_0905 = 0;
+  static int jumlahPembayaran_0905 = 0;
+  static int jumlahTransaksi_0905 = 0;
+
+  // Nomor urut untuk ID transaksi
+  static int nomorTransaksi_0905 = 1;
+
+  // Program dimulai dari sini
   static void Main()
   {
-    IsiDataAwal();
-    Login();
+    isiDataAwal();
+    login();
+
+    // Menu diulang terus sampai pilih 0
     while (true)
     {
-      Console.WriteLine("\n=== MENU UTAMA ADMIN ===");
-      Console.WriteLine("1. Kelola Transaksi\n2. Kelola Layanan\n3. Kelola Member");
-      Console.WriteLine("4. Kelola Promo\n5. Riwayat Transaksi\n6. Laporan\n7. Kelola Pembayaran\n8. Logout\n0. Keluar");
-      switch (InputTeks("Pilih menu"))
+      try
       {
-        case "1":
-          KelolaTransaksi();
-          break;
-        case "2":
-          KelolaLayanan();
-          break;
-        case "3":
-          KelolaMember();
-          break;
-        case "4":
-          KelolaPromo();
-          break;
-        case "5":
-          RiwayatTransaksi();
-          break;
-        case "6":
-          Laporan();
-          break;
-        case "7":
-          KelolaPembayaran();
-          break;
-        case "8":
-          if (Konfirmasi("Yakin logout"))
-          {
-            Console.WriteLine("Logout berhasil.");
-            Login();
-          }
-          break;
-        case "0":
-          return;
-        default:
-          Console.WriteLine("Menu tidak tersedia.");
-          break;
+        Console.WriteLine("\n=== MENU UTAMA ADMIN ===");
+        Console.WriteLine("1. Kelola Transaksi");
+        Console.WriteLine("2. Kelola Layanan");
+        Console.WriteLine("3. Kelola Member");
+        Console.WriteLine("4. Kelola Promo");
+        Console.WriteLine("5. Riwayat Transaksi");
+        Console.WriteLine("6. Laporan");
+        Console.WriteLine("7. Kelola Pembayaran");
+        Console.WriteLine("8. Logout");
+        Console.WriteLine("0. Keluar");
+
+        switch (inputTeks("Pilih menu"))
+        {
+          case "1":
+            kelolaTransaksi();
+            break;
+          case "2":
+            kelolaLayanan();
+            break;
+          case "3":
+            kelolaMember();
+            break;
+          case "4":
+            kelolaPromo();
+            break;
+          case "5":
+            riwayatTransaksi();
+            break;
+          case "6":
+            laporan();
+            break;
+          case "7":
+            kelolaPembayaran();
+            break;
+          case "8":
+            if (konfirmasi("Yakin logout"))
+            {
+              login();
+            }
+            break;
+          case "0":
+            return;
+          default:
+            Console.WriteLine("Menu tidak tersedia.");
+            break;
+        }
+      }
+      catch (Exception)
+      {
+        Console.WriteLine("Terjadi kesalahan, silakan coba lagi.");
       }
     }
   }
 
-  static void IsiDataAwal()
+  // Mengisi data contoh saat program pertama jalan
+  static void isiDataAwal()
   {
-    daftarLayanan_0905[jumlahLayanan_0905++] = new Layanan
-    {
-      kode_0905 = "L1",
-      nama_0905 = "Reguler",
-      tarif_0905 = 2000,
-      deskripsi_0905 = "Layanan biasa"
-    };
-    daftarLayanan_0905[jumlahLayanan_0905++] = new Layanan
-    {
-      kode_0905 = "L2",
-      nama_0905 = "Premium",
-      tarif_0905 = 3000,
-      deskripsi_0905 = "Layanan prioritas"
-    };
-    daftarMember_0905[jumlahMember_0905++] = new Member
-    {
-      kode_0905 = "M01",
-      nama_0905 = "Budi",
-      telepon_0905 = "08123456789"
-    };
-    daftarPromo_0905[jumlahPromo_0905++] = new Promo
-    {
-      kode_0905 = "HEMAT10",
-      nama_0905 = "HEMAT10",
-      diskon_0905 = 10,
-      berlaku_0905 = new DateTime(2027, 12, 31)
-    };
-    daftarPembayaran_0905[jumlahPembayaran_0905++] = new Pembayaran
-    {
-      kode_0905 = "P1",
-      nama_0905 = "Tunai",
-      langkah_0905 = "Siapkan uang sesuai total;Serahkan uang ke admin;Terima kembalian dan struk"
-    };
-    daftarPembayaran_0905[jumlahPembayaran_0905++] = new Pembayaran
-    {
-      kode_0905 = "P2",
-      nama_0905 = "Transfer Bank A",
-      langkah_0905 = "Buka mobile banking atau ATM;Transfer ke rekening Bank A 1111111111;Masukkan nominal sesuai total;Tunjukkan bukti transfer ke admin"
-    };
-    daftarPembayaran_0905[jumlahPembayaran_0905++] = new Pembayaran
-    {
-      kode_0905 = "P3",
-      nama_0905 = "Transfer Bank B",
-      langkah_0905 = "Buka mobile banking atau ATM;Transfer ke rekening Bank B 2222222222;Masukkan nominal sesuai total;Tunjukkan bukti transfer ke admin"
-    };
-    daftarPembayaran_0905[jumlahPembayaran_0905++] = new Pembayaran
-    {
-      kode_0905 = "P4",
-      nama_0905 = "Transfer Bank C",
-      langkah_0905 = "Buka mobile banking atau ATM;Transfer ke rekening Bank C 3333333333;Masukkan nominal sesuai total;Tunjukkan bukti transfer ke admin"
-    };
+    tambahLayanan("L1", "Reguler", 2000, "Layanan biasa");
+    tambahLayanan("L2", "Premium", 3000, "Layanan prioritas");
+    tambahMember("M01", "Budi", "08123456789");
+    tambahPromo("HEMAT10", 10);
+    tambahPembayaran("P1", "Tunai", "Siapkan uang;Serahkan ke admin;Terima kembalian dan struk");
+    tambahPembayaran("P2", "Transfer Bank A", "Transfer ke rekening 1111111111;Tunjukkan bukti ke admin");
+    tambahPembayaran("P3", "Transfer Bank B", "Transfer ke rekening 2222222222;Tunjukkan bukti ke admin");
+    tambahPembayaran("P4", "Transfer Bank C", "Transfer ke rekening 3333333333;Tunjukkan bukti ke admin");
   }
 
-  static void Login()
+  // ===== FUNGSI TAMBAH DATA =====
+  // Membuat object baru, mengisinya, lalu menyimpan ke array
+  static void tambahLayanan(string kode_0905, string nama_0905, double tarif_0905, string deskripsi_0905)
+  {
+    Layanan l_0905 = new Layanan();
+    l_0905.kode_0905 = kode_0905;
+    l_0905.nama_0905 = nama_0905;
+    l_0905.tarif_0905 = tarif_0905;
+    l_0905.deskripsi_0905 = deskripsi_0905;
+    daftarLayanan_0905[jumlahLayanan_0905] = l_0905;
+    jumlahLayanan_0905++;
+  }
+
+  static void tambahMember(string kode_0905, string nama_0905, string telepon_0905)
+  {
+    Member m_0905 = new Member();
+    m_0905.kode_0905 = kode_0905;
+    m_0905.nama_0905 = nama_0905;
+    m_0905.telepon_0905 = telepon_0905;
+    daftarMember_0905[jumlahMember_0905] = m_0905;
+    jumlahMember_0905++;
+  }
+
+  static void tambahPromo(string kode_0905, double diskon_0905)
+  {
+    Promo p_0905 = new Promo();
+    p_0905.kode_0905 = kode_0905;
+    p_0905.diskon_0905 = diskon_0905;
+    daftarPromo_0905[jumlahPromo_0905] = p_0905;
+    jumlahPromo_0905++;
+  }
+
+  static void tambahPembayaran(string kode_0905, string nama_0905, string langkah_0905)
+  {
+    Pembayaran p_0905 = new Pembayaran();
+    p_0905.kode_0905 = kode_0905;
+    p_0905.nama_0905 = nama_0905;
+    p_0905.langkah_0905 = langkah_0905;
+    daftarPembayaran_0905[jumlahPembayaran_0905] = p_0905;
+    jumlahPembayaran_0905++;
+  }
+
+  // ===== FUNGSI INPUT =====
+  // Login diulang sampai username dan password benar
+  static void login()
   {
     while (true)
     {
       Console.WriteLine("\n=== LOGIN ADMIN ===");
-      string username_0905 = InputTeks("Username");
-      string password_0905 = InputTeks("Password");
+      string username_0905 = inputTeks("Username");
+      string password_0905 = inputTeks("Password");
       if (username_0905 == "admin" && password_0905 == "123")
+      {
         return;
+      }
       Console.WriteLine("Login gagal.");
     }
   }
 
-  static string InputTeks(string label_0905)
+  // Input teks, tidak boleh kosong
+  static string inputTeks(string label_0905)
   {
     while (true)
     {
       Console.Write(label_0905 + ": ");
       string teks_0905 = Console.ReadLine();
-      if (teks_0905 == null)
-        Environment.Exit(0);
-      if (teks_0905.Trim() != "")
+      if (teks_0905 != null && teks_0905.Trim() != "")
+      {
         return teks_0905.Trim();
+      }
       Console.WriteLine("Input tidak boleh kosong.");
     }
   }
 
-  static double InputAngka(string label_0905, double min_0905, double max_0905)
+  // Input angka, harus di antara min dan max
+  static double inputAngka(string label_0905, double min_0905, double max_0905)
   {
     while (true)
     {
       try
       {
-        double angka_0905 =
-            double.Parse(InputTeks(label_0905).Replace(',', '.'), CultureInfo.InvariantCulture);
+        double angka_0905 = double.Parse(inputTeks(label_0905));
         if (angka_0905 >= min_0905 && angka_0905 <= max_0905)
+        {
           return angka_0905;
+        }
         Console.WriteLine("Error: angka di luar batas.");
       }
-      catch (FormatException)
+      catch (Exception)
       {
-        Console.WriteLine("Error: masukkan angka, bukan huruf.");
+        Console.WriteLine("Error: masukkan angka yang benar.");
       }
     }
   }
 
-  static DateTime InputTanggal(string label_0905)
+  // Bernilai true kalau dijawab y
+  static bool konfirmasi(string label_0905)
   {
-    while (true)
-    {
-      try
-      {
-        return DateTime.ParseExact(InputTeks(label_0905 + " (yyyy-MM-dd)"), "yyyy-MM-dd",
-                                   CultureInfo.InvariantCulture);
-      }
-      catch (FormatException)
-      {
-        Console.WriteLine("Error: format tanggal salah.");
-      }
-    }
+    return inputTeks(label_0905 + " (y/n)").ToLower() == "y";
   }
 
-  static int Cari(Data[] data_0905, int jumlah_0905, string kunci_0905)
+  // Menu aksi yang dipakai di menu kelola
+  static string menuAksi()
   {
-    for (int i_0905 = 0; i_0905 < jumlah_0905; i_0905++)
+    Console.WriteLine("1. Tambah  2. Ubah  3. Hapus  4. Cari");
+    return inputTeks("Aksi");
+  }
+
+  // ===== FUNGSI CARI =====
+  // Mengembalikan indeks data, atau -1 kalau tidak ditemukan
+  static int cariLayanan(string kunci_0905)
+  {
+    string k_0905 = kunci_0905.ToLower();
+    for (int i = 0; i < jumlahLayanan_0905; i++)
     {
-      if (data_0905[i_0905].kode_0905.Equals(kunci_0905, StringComparison.OrdinalIgnoreCase) ||
-          data_0905[i_0905].nama_0905.Equals(kunci_0905, StringComparison.OrdinalIgnoreCase))
-        return i_0905;
+      if (daftarLayanan_0905[i].kode_0905.ToLower() == k_0905 || daftarLayanan_0905[i].nama_0905.ToLower() == k_0905)
+      {
+        return i;
+      }
     }
     return -1;
   }
 
-  static int Pilih(Data[] data_0905, int jumlah_0905, string label_0905)
+  static int cariMember(string kunci_0905)
   {
-    int indeks_0905 = Cari(data_0905, jumlah_0905, InputTeks(label_0905));
-    if (indeks_0905 == -1)
-      Console.WriteLine("Data tidak ditemukan.");
-    return indeks_0905;
-  }
-
-  static bool Konfirmasi(string label_0905)
-  {
-    return InputTeks(label_0905 + " (y/n)").ToLower() == "y";
-  }
-
-  static void Hapus(Data[] data_0905, ref int jumlah_0905, int indeks_0905)
-  {
-    if (!Konfirmasi("Yakin hapus"))
-      return;
-    for (int i_0905 = indeks_0905; i_0905 < jumlah_0905 - 1; i_0905++)
-      data_0905[i_0905] = data_0905[i_0905 + 1];
-    data_0905[--jumlah_0905] = null;
-    Console.WriteLine("Data berhasil dihapus.");
-  }
-
-  static void KelolaTransaksi()
-  {
-    if (jumlahLayanan_0905 == 0 || jumlahPembayaran_0905 == 0 ||
-        jumlahTransaksi_0905 == daftarTransaksi_0905.Length)
+    string k_0905 = kunci_0905.ToLower();
+    for (int i = 0; i < jumlahMember_0905; i++)
     {
-      Console.WriteLine("Layanan/metode pembayaran kosong atau data transaksi penuh.");
+      if (daftarMember_0905[i].kode_0905.ToLower() == k_0905 || daftarMember_0905[i].nama_0905.ToLower() == k_0905)
+      {
+        return i;
+      }
+    }
+    return -1;
+  }
+
+  static int cariPromo(string kunci_0905)
+  {
+    for (int i = 0; i < jumlahPromo_0905; i++)
+    {
+      if (daftarPromo_0905[i].kode_0905.ToLower() == kunci_0905.ToLower())
+      {
+        return i;
+      }
+    }
+    return -1;
+  }
+
+  static int cariPembayaran(string kunci_0905)
+  {
+    string k_0905 = kunci_0905.ToLower();
+    for (int i = 0; i < jumlahPembayaran_0905; i++)
+    {
+      if (daftarPembayaran_0905[i].kode_0905.ToLower() == k_0905 || daftarPembayaran_0905[i].nama_0905.ToLower() == k_0905)
+      {
+        return i;
+      }
+    }
+    return -1;
+  }
+
+  static int cariTransaksi(string kunci_0905)
+  {
+    for (int i = 0; i < jumlahTransaksi_0905; i++)
+    {
+      if (daftarTransaksi_0905[i].kode_0905.ToLower() == kunci_0905.ToLower())
+      {
+        return i;
+      }
+    }
+    return -1;
+  }
+
+  // ===== TRANSAKSI =====
+  static void kelolaTransaksi()
+  {
+    // Cek dulu apakah transaksi bisa dibuat
+    if (jumlahLayanan_0905 == 0 || jumlahPembayaran_0905 == 0 || jumlahTransaksi_0905 == 100)
+    {
+      Console.WriteLine("Layanan/pembayaran kosong atau data transaksi penuh.");
       return;
     }
-    string pelanggan_0905 = InputTeks("Nama pelanggan / ID member");
-    int member_0905 = Cari(daftarMember_0905, jumlahMember_0905, pelanggan_0905);
-    if (member_0905 >= 0)
-      pelanggan_0905 = daftarMember_0905[member_0905].nama_0905;
 
-    TampilLayanan();
-    int pilihan_0905;
-    do
+    // Kalau pelanggan adalah member, pakai nama membernya
+    string pelanggan_0905 = inputTeks("Nama pelanggan / ID member");
+    int member_0905 = cariMember(pelanggan_0905);
+    if (member_0905 >= 0)
     {
-      pilihan_0905 = Pilih(daftarLayanan_0905, jumlahLayanan_0905, "Pilih layanan (kode/nama)");
-    } while (pilihan_0905 == -1);
+      pelanggan_0905 = daftarMember_0905[member_0905].nama_0905;
+    }
+
+    // Pilih layanan, diulang sampai ketemu
+    tampilLayanan();
+    int pilihan_0905 = -1;
+    while (pilihan_0905 == -1)
+    {
+      pilihan_0905 = cariLayanan(inputTeks("Pilih layanan (kode/nama)"));
+    }
     Layanan layanan_0905 = daftarLayanan_0905[pilihan_0905];
 
-    double jarak_0905 = InputAngka("Jarak perjalanan (km)", 0, 100000);
+    // Hitung harga awal
+    double jarak_0905 = inputAngka("Jarak perjalanan (km)", 0, 100000);
     double hargaAwal_0905 = layanan_0905.tarif_0905 * jarak_0905;
-    double diskonJarak_0905 = jarak_0905 > 10 ? hargaAwal_0905 * 0.10 : 0;
 
+    // Diskon jarak 10% kalau lebih dari 10 km
+    double diskonJarak_0905 = 0;
+    if (jarak_0905 > 10)
+    {
+      diskonJarak_0905 = hargaAwal_0905 * 0.10;
+    }
+
+    // Diskon promo kalau kodenya ada
     double diskonPromo_0905 = 0;
-    int promo_0905 = Cari(daftarPromo_0905, jumlahPromo_0905, InputTeks("Kode promo (- jika tidak ada)"));
-    if (promo_0905 >= 0 && daftarPromo_0905[promo_0905].berlaku_0905 >= DateTime.Today)
+    int promo_0905 = cariPromo(inputTeks("Kode promo (- jika tidak ada)"));
+    if (promo_0905 >= 0)
+    {
       diskonPromo_0905 = hargaAwal_0905 * daftarPromo_0905[promo_0905].diskon_0905 / 100;
+    }
     else
-      Console.WriteLine("Tidak ada promo yang berlaku.");
+    {
+      Console.WriteLine("Tidak ada promo yang dipakai.");
+    }
 
-    double diskonMember_0905 = member_0905 >= 0 ? hargaAwal_0905 * 0.05 : 0;
-    double totalDiskon_0905 =
-        Math.Min(hargaAwal_0905, diskonJarak_0905 + diskonPromo_0905 + diskonMember_0905);
+    // Diskon member 5%
+    double diskonMember_0905 = 0;
+    if (member_0905 >= 0)
+    {
+      diskonMember_0905 = hargaAwal_0905 * 0.05;
+    }
+
+    // Total diskon tidak boleh melebihi harga awal
+    double totalDiskon_0905 = diskonJarak_0905 + diskonPromo_0905 + diskonMember_0905;
+    if (totalDiskon_0905 > hargaAwal_0905)
+    {
+      totalDiskon_0905 = hargaAwal_0905;
+    }
     double total_0905 = hargaAwal_0905 - totalDiskon_0905;
 
+    // Tampilkan rincian, N0 = pakai pemisah ribuan tanpa desimal
     Console.WriteLine("\n--- RINCIAN TAGIHAN ---");
-    Console.WriteLine($"Pelanggan    : {pelanggan_0905}\nLayanan      : {layanan_0905.nama_0905}");
-    Console.WriteLine($"Harga awal   : Rp{hargaAwal_0905:N0}\nDiskon jarak : Rp{diskonJarak_0905:N0}");
-    Console.WriteLine($"Diskon promo : Rp{diskonPromo_0905:N0}\nDiskon member: Rp{diskonMember_0905:N0}");
-    Console.WriteLine($"Total diskon : Rp{totalDiskon_0905:N0}\nTOTAL BAYAR  : Rp{total_0905:N0}");
+    Console.WriteLine("Pelanggan    : " + pelanggan_0905);
+    Console.WriteLine("Layanan      : " + layanan_0905.nama_0905);
+    Console.WriteLine("Harga awal   : Rp" + hargaAwal_0905.ToString("N0"));
+    Console.WriteLine("Diskon jarak : Rp" + diskonJarak_0905.ToString("N0"));
+    Console.WriteLine("Diskon promo : Rp" + diskonPromo_0905.ToString("N0"));
+    Console.WriteLine("Diskon member: Rp" + diskonMember_0905.ToString("N0"));
+    Console.WriteLine("TOTAL BAYAR  : Rp" + total_0905.ToString("N0"));
 
-    TampilPembayaran();
-    int metode_0905;
-    do
+    // Pilih metode pembayaran
+    tampilPembayaran();
+    int metode_0905 = -1;
+    while (metode_0905 == -1)
     {
-      metode_0905 = Pilih(daftarPembayaran_0905, jumlahPembayaran_0905, "Pilih pembayaran (kode/nama)");
-    } while (metode_0905 == -1);
+      metode_0905 = cariPembayaran(inputTeks("Pilih pembayaran (kode/nama)"));
+    }
     Pembayaran bayar_0905 = daftarPembayaran_0905[metode_0905];
-    TampilLangkah(bayar_0905);
-    Console.WriteLine($"Nominal: Rp{total_0905:N0}");
+    tampilLangkah(bayar_0905);
 
-    while (!Konfirmasi("Konfirmasi admin: pembayaran sudah diterima"))
+    // Tunggu pembayaran diterima, atau batalkan
+    while (!konfirmasi("Pembayaran sudah diterima"))
     {
-      if (Konfirmasi("Batalkan transaksi"))
+      if (konfirmasi("Batalkan transaksi"))
       {
         Console.WriteLine("Transaksi dibatalkan.");
         return;
       }
     }
 
-    daftarTransaksi_0905[jumlahTransaksi_0905++] = new Transaksi
-    {
-      kode_0905 = "T" + nomorTransaksi_0905++,
-      nama_0905 = pelanggan_0905,
-      layanan_0905 = layanan_0905.nama_0905,
-      jarak_0905 = jarak_0905,
-      hargaAwal_0905 = hargaAwal_0905,
-      diskon_0905 = totalDiskon_0905,
-      total_0905 = total_0905,
-      pembayaran_0905 = bayar_0905.nama_0905
-    };
+    // Simpan transaksi
+    Transaksi t_0905 = new Transaksi();
+    t_0905.kode_0905 = "T" + nomorTransaksi_0905;
+    t_0905.nama_0905 = pelanggan_0905;
+    t_0905.layanan_0905 = layanan_0905.nama_0905;
+    t_0905.pembayaran_0905 = bayar_0905.nama_0905;
+    t_0905.jarak_0905 = jarak_0905;
+    t_0905.hargaAwal_0905 = hargaAwal_0905;
+    t_0905.diskon_0905 = totalDiskon_0905;
+    t_0905.total_0905 = total_0905;
+    daftarTransaksi_0905[jumlahTransaksi_0905] = t_0905;
+    jumlahTransaksi_0905++;
+    nomorTransaksi_0905++;
     Console.WriteLine("Transaksi berhasil disimpan.");
   }
 
-  static void TampilLayanan()
+  // ===== LAYANAN =====
+  static void tampilLayanan()
   {
     Console.WriteLine("\n--- DAFTAR LAYANAN ---");
-    for (int i_0905 = 0; i_0905 < jumlahLayanan_0905; i_0905++)
+    for (int i = 0; i < jumlahLayanan_0905; i++)
     {
-      Layanan l_0905 = daftarLayanan_0905[i_0905];
-      Console.WriteLine(
-          $"{l_0905.kode_0905} | {l_0905.nama_0905} | Rp{l_0905.tarif_0905:N0}/km | {l_0905.deskripsi_0905}");
+      cetakLayanan(daftarLayanan_0905[i]);
     }
   }
 
-  static string MenuAksi()
+  static void cetakLayanan(Layanan l_0905)
   {
-    Console.WriteLine("1. Tambah  2. Ubah  3. Hapus  4. Cari");
-    return InputTeks("Aksi");
+    Console.WriteLine(l_0905.kode_0905 + " | " + l_0905.nama_0905 + " | Rp" + l_0905.tarif_0905.ToString("N0") + "/km | " + l_0905.deskripsi_0905);
   }
 
-  static string KodeBaru(Data[] data_0905, int jumlah_0905, string label_0905)
+  static void kelolaLayanan()
   {
-    while (true)
-    {
-      string kode_0905 = InputTeks(label_0905);
-      if (Cari(data_0905, jumlah_0905, kode_0905) == -1)
-        return kode_0905;
-      Console.WriteLine("Sudah dipakai.");
-    }
-  }
+    tampilLayanan();
+    string aksi_0905 = menuAksi();
 
-  static void KelolaLayanan()
-  {
-    TampilLayanan();
-    string aksi_0905 = MenuAksi();
-    if (aksi_0905 == "1" && jumlahLayanan_0905 < daftarLayanan_0905.Length)
+    // Tambah data
+    if (aksi_0905 == "1")
     {
-      string nama_0905 = KodeBaru(daftarLayanan_0905, jumlahLayanan_0905, "Nama layanan");
+      if (jumlahLayanan_0905 == 100)
+      {
+        Console.WriteLine("Data penuh.");
+        return;
+      }
+      string nama_0905 = inputTeks("Nama layanan");
+      if (cariLayanan(nama_0905) >= 0)
+      {
+        Console.WriteLine("Sudah dipakai.");
+        return;
+      }
+      // Cari nomor kode yang belum dipakai
       int nomor_0905 = 1;
-      while (Cari(daftarLayanan_0905, jumlahLayanan_0905, "L" + nomor_0905) >= 0)
-        nomor_0905++;
-      daftarLayanan_0905[jumlahLayanan_0905++] = new Layanan
-      {
-        kode_0905 = "L" + nomor_0905,
-        nama_0905 = nama_0905,
-        tarif_0905 = InputAngka("Tarif per km", 1, 1000000),
-        deskripsi_0905 = InputTeks("Deskripsi")
-      };
-      Console.WriteLine("Layanan berhasil disimpan.");
-      return;
-    }
-    if (aksi_0905 != "2" && aksi_0905 != "3" && aksi_0905 != "4")
-    {
-      Console.WriteLine("Aksi tidak tersedia / data penuh.");
-      return;
-    }
-    int i_0905 = Pilih(daftarLayanan_0905, jumlahLayanan_0905, "Kode/nama layanan");
-    if (i_0905 == -1)
-      return;
-    Layanan l_0905 = daftarLayanan_0905[i_0905];
-    if (aksi_0905 == "2")
-    {
-      l_0905.tarif_0905 = InputAngka("Tarif baru", 1, 1000000);
-      l_0905.deskripsi_0905 = InputTeks("Deskripsi baru");
-      Console.WriteLine("Perubahan disimpan.");
-    }
-    else if (aksi_0905 == "3")
-      Hapus(daftarLayanan_0905, ref jumlahLayanan_0905, i_0905);
-    else
-      Console.WriteLine($"{l_0905.nama_0905} | Rp{l_0905.tarif_0905:N0}/km | {l_0905.deskripsi_0905}");
-  }
-
-  static void KelolaMember()
-  {
-    Console.WriteLine("\n--- DAFTAR MEMBER ---");
-    for (int j_0905 = 0; j_0905 < jumlahMember_0905; j_0905++)
-      Console.WriteLine(
-          $"{daftarMember_0905[j_0905].kode_0905} | {daftarMember_0905[j_0905].nama_0905} | {daftarMember_0905[j_0905].telepon_0905}");
-    string aksi_0905 = MenuAksi();
-    if (aksi_0905 == "1" && jumlahMember_0905 < daftarMember_0905.Length)
-    {
-      daftarMember_0905[jumlahMember_0905] = new Member
-      {
-        nama_0905 = InputTeks("Nama pelanggan"),
-        kode_0905 = KodeBaru(daftarMember_0905, jumlahMember_0905, "ID member"),
-        telepon_0905 = InputTeks("Nomor telepon")
-      };
-      jumlahMember_0905++;
-      Console.WriteLine("Member berhasil disimpan.");
-      return;
-    }
-    if (aksi_0905 != "2" && aksi_0905 != "3" && aksi_0905 != "4")
-    {
-      Console.WriteLine("Aksi tidak tersedia / data penuh.");
-      return;
-    }
-    int i_0905 = Pilih(daftarMember_0905, jumlahMember_0905, "ID/nama member");
-    if (i_0905 == -1)
-      return;
-    Member m_0905 = daftarMember_0905[i_0905];
-    if (aksi_0905 == "2")
-    {
-      m_0905.nama_0905 = InputTeks("Nama baru");
-      m_0905.telepon_0905 = InputTeks("Telepon baru");
-      Console.WriteLine("Perubahan disimpan.");
-    }
-    else if (aksi_0905 == "3")
-      Hapus(daftarMember_0905, ref jumlahMember_0905, i_0905);
-    else
-      Console.WriteLine($"ID: {m_0905.kode_0905}\nNama: {m_0905.nama_0905}\nTelepon: {m_0905.telepon_0905}");
-  }
-
-  static void KelolaPromo()
-  {
-    Console.WriteLine("\n--- DAFTAR PROMO ---");
-    for (int j_0905 = 0; j_0905 < jumlahPromo_0905; j_0905++)
-      Console.WriteLine(
-          $"{daftarPromo_0905[j_0905].kode_0905} | {daftarPromo_0905[j_0905].diskon_0905}% | s.d. {daftarPromo_0905[j_0905].berlaku_0905:yyyy-MM-dd}");
-    string aksi_0905 = MenuAksi();
-    if (aksi_0905 == "1" && jumlahPromo_0905 < daftarPromo_0905.Length)
-    {
-      string kode_0905 = KodeBaru(daftarPromo_0905, jumlahPromo_0905, "Kode promo");
-      daftarPromo_0905[jumlahPromo_0905++] = new Promo
-      {
-        kode_0905 = kode_0905,
-        nama_0905 = kode_0905,
-        diskon_0905 = InputAngka("Diskon (%)", 1, 100),
-        berlaku_0905 = InputTanggal("Masa berlaku")
-      };
-      Console.WriteLine("Promo berhasil disimpan.");
-      return;
-    }
-    if (aksi_0905 != "2" && aksi_0905 != "3" && aksi_0905 != "4")
-    {
-      Console.WriteLine("Aksi tidak tersedia / data penuh.");
-      return;
-    }
-    int i_0905 = Pilih(daftarPromo_0905, jumlahPromo_0905, "Kode promo");
-    if (i_0905 == -1)
-      return;
-    Promo p_0905 = daftarPromo_0905[i_0905];
-    if (aksi_0905 == "2")
-    {
-      p_0905.diskon_0905 = InputAngka("Diskon baru (%)", 1, 100);
-      p_0905.berlaku_0905 = InputTanggal("Masa berlaku baru");
-      Console.WriteLine("Perubahan disimpan.");
-    }
-    else if (aksi_0905 == "3")
-      Hapus(daftarPromo_0905, ref jumlahPromo_0905, i_0905);
-    else
-      Console.WriteLine(
-          $"{p_0905.kode_0905} | {p_0905.diskon_0905}% | s.d. {p_0905.berlaku_0905:yyyy-MM-dd}");
-  }
-
-  static void TampilPembayaran()
-  {
-    Console.WriteLine("\n--- METODE PEMBAYARAN ---");
-    for (int i_0905 = 0; i_0905 < jumlahPembayaran_0905; i_0905++)
-    {
-      Console.WriteLine($"{daftarPembayaran_0905[i_0905].kode_0905} | {daftarPembayaran_0905[i_0905].nama_0905}");
-    }
-  }
-
-  static void TampilLangkah(Pembayaran p_0905)
-  {
-    Console.WriteLine($"\n--- LANGKAH PEMBAYARAN {p_0905.nama_0905} ---");
-    string[] langkah_0905 = p_0905.langkah_0905.Split(';');
-    for (int i_0905 = 0; i_0905 < langkah_0905.Length; i_0905++)
-    {
-      Console.WriteLine($"{i_0905 + 1}. {langkah_0905[i_0905].Trim()}");
-    }
-  }
-
-  static void KelolaPembayaran()
-  {
-    TampilPembayaran();
-    string aksi_0905 = MenuAksi();
-    if (aksi_0905 == "1" && jumlahPembayaran_0905 < daftarPembayaran_0905.Length)
-    {
-      string nama_0905 = KodeBaru(daftarPembayaran_0905, jumlahPembayaran_0905, "Nama metode");
-      int nomor_0905 = 1;
-      while (Cari(daftarPembayaran_0905, jumlahPembayaran_0905, "P" + nomor_0905) >= 0)
+      while (cariLayanan("L" + nomor_0905) >= 0)
       {
         nomor_0905++;
       }
-      daftarPembayaran_0905[jumlahPembayaran_0905++] = new Pembayaran
-      {
-        kode_0905 = "P" + nomor_0905,
-        nama_0905 = nama_0905,
-        langkah_0905 = InputTeks("Langkah pembayaran (pisahkan dengan ;)")
-      };
-      Console.WriteLine("Metode pembayaran berhasil disimpan.");
+      double tarif_0905 = inputAngka("Tarif per km (tanpa titik)", 1, 1000000);
+      tambahLayanan("L" + nomor_0905, nama_0905, tarif_0905, inputTeks("Deskripsi"));
+      Console.WriteLine("Layanan berhasil disimpan.");
       return;
     }
-    if (aksi_0905 != "2" && aksi_0905 != "3" && aksi_0905 != "4")
+
+    // Ubah, hapus, atau cari data
+    int indeks_0905 = cariLayanan(inputTeks("Kode/nama layanan"));
+    if (indeks_0905 == -1)
     {
-      Console.WriteLine("Aksi tidak tersedia / data penuh.");
+      Console.WriteLine("Data tidak ditemukan.");
       return;
     }
-    int i_0905 = Pilih(daftarPembayaran_0905, jumlahPembayaran_0905, "Kode/nama metode");
-    if (i_0905 == -1)
-      return;
-    Pembayaran p_0905 = daftarPembayaran_0905[i_0905];
     if (aksi_0905 == "2")
     {
-      p_0905.langkah_0905 = InputTeks("Langkah baru (pisahkan dengan ;)");
+      daftarLayanan_0905[indeks_0905].tarif_0905 = inputAngka("Tarif baru (tanpa titik)", 1, 1000000);
+      daftarLayanan_0905[indeks_0905].deskripsi_0905 = inputTeks("Deskripsi baru");
       Console.WriteLine("Perubahan disimpan.");
     }
     else if (aksi_0905 == "3")
-      Hapus(daftarPembayaran_0905, ref jumlahPembayaran_0905, i_0905);
-    else
-      TampilLangkah(p_0905);
-  }
-
-  static void CetakTransaksi(Transaksi t_0905)
-  {
-    Console.WriteLine(
-        $"{t_0905.kode_0905} | {t_0905.nama_0905} | {t_0905.layanan_0905} | {t_0905.jarak_0905} km | {t_0905.pembayaran_0905} | awal Rp{t_0905.hargaAwal_0905:N0} | diskon Rp{t_0905.diskon_0905:N0} | total Rp{t_0905.total_0905:N0}");
-  }
-
-  static void TampilTransaksi(string layanan_0905, bool hanyaDiskon_0905)
-  {
-    int jumlahTampil_0905 = 0;
-    for (int i_0905 = 0; i_0905 < jumlahTransaksi_0905; i_0905++)
     {
-      Transaksi t_0905 = daftarTransaksi_0905[i_0905];
-      if (layanan_0905 != "" && !t_0905.layanan_0905.Equals(layanan_0905, StringComparison.OrdinalIgnoreCase))
-        continue;
-      if (hanyaDiskon_0905 && t_0905.diskon_0905 <= 0)
-        continue;
-      CetakTransaksi(t_0905);
-      jumlahTampil_0905++;
+      if (konfirmasi("Yakin hapus"))
+      {
+        // Geser data setelahnya ke depan
+        for (int i = indeks_0905; i < jumlahLayanan_0905 - 1; i++)
+        {
+          daftarLayanan_0905[i] = daftarLayanan_0905[i + 1];
+        }
+        jumlahLayanan_0905--;
+        Console.WriteLine("Data berhasil dihapus.");
+      }
     }
-    Console.WriteLine($"Jumlah data: {jumlahTampil_0905}");
-  }
-
-  static void RiwayatTransaksi()
-  {
-    Console.WriteLine("\n--- RIWAYAT TRANSAKSI ---");
-    TampilTransaksi("", false);
-    if (jumlahTransaksi_0905 == 0)
-      return;
-    Console.WriteLine("1. Detail  2. Cari  3. Ubah  4. Hapus");
-    string aksi_0905 = InputTeks("Aksi");
-    if (aksi_0905 != "1" && aksi_0905 != "2" && aksi_0905 != "3" && aksi_0905 != "4")
+    else if (aksi_0905 == "4")
+    {
+      cetakLayanan(daftarLayanan_0905[indeks_0905]);
+    }
+    else
     {
       Console.WriteLine("Aksi tidak tersedia.");
+    }
+  }
+
+  // ===== MEMBER =====
+  static void cetakMember(Member m_0905)
+  {
+    Console.WriteLine(m_0905.kode_0905 + " | " + m_0905.nama_0905 + " | " + m_0905.telepon_0905);
+  }
+
+  static void kelolaMember()
+  {
+    Console.WriteLine("\n--- DAFTAR MEMBER ---");
+    for (int i = 0; i < jumlahMember_0905; i++)
+    {
+      cetakMember(daftarMember_0905[i]);
+    }
+    string aksi_0905 = menuAksi();
+
+    // Tambah data
+    if (aksi_0905 == "1")
+    {
+      if (jumlahMember_0905 == 100)
+      {
+        Console.WriteLine("Data penuh.");
+        return;
+      }
+      string nama_0905 = inputTeks("Nama pelanggan");
+      string kode_0905 = inputTeks("ID member");
+      if (cariMember(kode_0905) >= 0)
+      {
+        Console.WriteLine("Sudah dipakai.");
+        return;
+      }
+      tambahMember(kode_0905, nama_0905, inputTeks("Nomor telepon"));
+      Console.WriteLine("Member berhasil disimpan.");
       return;
     }
-    int i_0905 = Pilih(daftarTransaksi_0905, jumlahTransaksi_0905, "ID transaksi");
-    if (i_0905 == -1)
-      return;
-    if (aksi_0905 == "3")
+
+    // Ubah, hapus, atau cari data
+    int indeks_0905 = cariMember(inputTeks("ID/nama member"));
+    if (indeks_0905 == -1)
     {
-      daftarTransaksi_0905[i_0905].nama_0905 = InputTeks("Nama pelanggan baru");
+      Console.WriteLine("Data tidak ditemukan.");
+      return;
+    }
+    if (aksi_0905 == "2")
+    {
+      daftarMember_0905[indeks_0905].nama_0905 = inputTeks("Nama baru");
+      daftarMember_0905[indeks_0905].telepon_0905 = inputTeks("Telepon baru");
+      Console.WriteLine("Perubahan disimpan.");
+    }
+    else if (aksi_0905 == "3")
+    {
+      if (konfirmasi("Yakin hapus"))
+      {
+        for (int i = indeks_0905; i < jumlahMember_0905 - 1; i++)
+        {
+          daftarMember_0905[i] = daftarMember_0905[i + 1];
+        }
+        jumlahMember_0905--;
+        Console.WriteLine("Data berhasil dihapus.");
+      }
+    }
+    else if (aksi_0905 == "4")
+    {
+      cetakMember(daftarMember_0905[indeks_0905]);
+    }
+    else
+    {
+      Console.WriteLine("Aksi tidak tersedia.");
+    }
+  }
+
+  // ===== PROMO =====
+  static void cetakPromo(Promo p_0905)
+  {
+    Console.WriteLine(p_0905.kode_0905 + " | " + p_0905.diskon_0905 + "%");
+  }
+
+  static void kelolaPromo()
+  {
+    Console.WriteLine("\n--- DAFTAR PROMO ---");
+    for (int i = 0; i < jumlahPromo_0905; i++)
+    {
+      cetakPromo(daftarPromo_0905[i]);
+    }
+    string aksi_0905 = menuAksi();
+
+    // Tambah data
+    if (aksi_0905 == "1")
+    {
+      if (jumlahPromo_0905 == 100)
+      {
+        Console.WriteLine("Data penuh.");
+        return;
+      }
+      string kode_0905 = inputTeks("Kode promo");
+      if (cariPromo(kode_0905) >= 0)
+      {
+        Console.WriteLine("Sudah dipakai.");
+        return;
+      }
+      tambahPromo(kode_0905, inputAngka("Diskon (%)", 1, 100));
+      Console.WriteLine("Promo berhasil disimpan.");
+      return;
+    }
+
+    // Ubah, hapus, atau cari data
+    int indeks_0905 = cariPromo(inputTeks("Kode promo"));
+    if (indeks_0905 == -1)
+    {
+      Console.WriteLine("Data tidak ditemukan.");
+      return;
+    }
+    if (aksi_0905 == "2")
+    {
+      daftarPromo_0905[indeks_0905].diskon_0905 = inputAngka("Diskon baru (%)", 1, 100);
+      Console.WriteLine("Perubahan disimpan.");
+    }
+    else if (aksi_0905 == "3")
+    {
+      if (konfirmasi("Yakin hapus"))
+      {
+        for (int i = indeks_0905; i < jumlahPromo_0905 - 1; i++)
+        {
+          daftarPromo_0905[i] = daftarPromo_0905[i + 1];
+        }
+        jumlahPromo_0905--;
+        Console.WriteLine("Data berhasil dihapus.");
+      }
+    }
+    else if (aksi_0905 == "4")
+    {
+      cetakPromo(daftarPromo_0905[indeks_0905]);
+    }
+    else
+    {
+      Console.WriteLine("Aksi tidak tersedia.");
+    }
+  }
+
+  // ===== PEMBAYARAN =====
+  static void tampilPembayaran()
+  {
+    Console.WriteLine("\n--- METODE PEMBAYARAN ---");
+    for (int i = 0; i < jumlahPembayaran_0905; i++)
+    {
+      Console.WriteLine(daftarPembayaran_0905[i].kode_0905 + " | " + daftarPembayaran_0905[i].nama_0905);
+    }
+  }
+
+  // Split memecah teks jadi array berdasarkan tanda ;
+  static void tampilLangkah(Pembayaran p_0905)
+  {
+    Console.WriteLine("\n--- LANGKAH PEMBAYARAN " + p_0905.nama_0905 + " ---");
+    string[] langkah_0905 = p_0905.langkah_0905.Split(';');
+    for (int i = 0; i < langkah_0905.Length; i++)
+    {
+      Console.WriteLine((i + 1) + ". " + langkah_0905[i]);
+    }
+  }
+
+  static void kelolaPembayaran()
+  {
+    tampilPembayaran();
+    string aksi_0905 = menuAksi();
+
+    // Tambah data
+    if (aksi_0905 == "1")
+    {
+      if (jumlahPembayaran_0905 == 100)
+      {
+        Console.WriteLine("Data penuh.");
+        return;
+      }
+      string nama_0905 = inputTeks("Nama metode");
+      if (cariPembayaran(nama_0905) >= 0)
+      {
+        Console.WriteLine("Sudah dipakai.");
+        return;
+      }
+      int nomor_0905 = 1;
+      while (cariPembayaran("P" + nomor_0905) >= 0)
+      {
+        nomor_0905++;
+      }
+      tambahPembayaran("P" + nomor_0905, nama_0905, inputTeks("Langkah (pisahkan dengan ;)"));
+      Console.WriteLine("Metode pembayaran berhasil disimpan.");
+      return;
+    }
+
+    // Ubah, hapus, atau cari data
+    int indeks_0905 = cariPembayaran(inputTeks("Kode/nama metode"));
+    if (indeks_0905 == -1)
+    {
+      Console.WriteLine("Data tidak ditemukan.");
+      return;
+    }
+    if (aksi_0905 == "2")
+    {
+      daftarPembayaran_0905[indeks_0905].langkah_0905 = inputTeks("Langkah baru (pisahkan dengan ;)");
+      Console.WriteLine("Perubahan disimpan.");
+    }
+    else if (aksi_0905 == "3")
+    {
+      if (konfirmasi("Yakin hapus"))
+      {
+        for (int i = indeks_0905; i < jumlahPembayaran_0905 - 1; i++)
+        {
+          daftarPembayaran_0905[i] = daftarPembayaran_0905[i + 1];
+        }
+        jumlahPembayaran_0905--;
+        Console.WriteLine("Data berhasil dihapus.");
+      }
+    }
+    else if (aksi_0905 == "4")
+    {
+      tampilLangkah(daftarPembayaran_0905[indeks_0905]);
+    }
+    else
+    {
+      Console.WriteLine("Aksi tidak tersedia.");
+    }
+  }
+
+  // ===== RIWAYAT DAN LAPORAN =====
+  static void cetakTransaksi(Transaksi t_0905)
+  {
+    Console.WriteLine(t_0905.kode_0905 + " | " + t_0905.nama_0905 + " | " + t_0905.layanan_0905 + " | " + t_0905.jarak_0905 + " km | " + t_0905.pembayaran_0905);
+    Console.WriteLine("  awal Rp" + t_0905.hargaAwal_0905.ToString("N0") + " | diskon Rp" + t_0905.diskon_0905.ToString("N0") + " | total Rp" + t_0905.total_0905.ToString("N0"));
+  }
+
+  // layanan "" berarti semua layanan
+  static void tampilTransaksi(string layanan_0905, bool hanyaDiskon_0905)
+  {
+    int jumlahTampil_0905 = 0;
+    for (int i = 0; i < jumlahTransaksi_0905; i++)
+    {
+      Transaksi t_0905 = daftarTransaksi_0905[i];
+      // continue = lewati data yang tidak sesuai
+      if (layanan_0905 != "" && t_0905.layanan_0905.ToLower() != layanan_0905.ToLower())
+      {
+        continue;
+      }
+      if (hanyaDiskon_0905 && t_0905.diskon_0905 <= 0)
+      {
+        continue;
+      }
+      cetakTransaksi(t_0905);
+      jumlahTampil_0905++;
+    }
+    Console.WriteLine("Jumlah data: " + jumlahTampil_0905);
+  }
+
+  static void riwayatTransaksi()
+  {
+    Console.WriteLine("\n--- RIWAYAT TRANSAKSI ---");
+    tampilTransaksi("", false);
+    if (jumlahTransaksi_0905 == 0)
+    {
+      return;
+    }
+    Console.WriteLine("1. Detail  2. Cari  3. Ubah  4. Hapus");
+    string aksi_0905 = inputTeks("Aksi");
+    int indeks_0905 = cariTransaksi(inputTeks("ID transaksi"));
+    if (indeks_0905 == -1)
+    {
+      Console.WriteLine("Data tidak ditemukan.");
+      return;
+    }
+    if (aksi_0905 == "1" || aksi_0905 == "2")
+    {
+      cetakTransaksi(daftarTransaksi_0905[indeks_0905]);
+    }
+    else if (aksi_0905 == "3")
+    {
+      daftarTransaksi_0905[indeks_0905].nama_0905 = inputTeks("Nama pelanggan baru");
       Console.WriteLine("Perubahan disimpan.");
     }
     else if (aksi_0905 == "4")
-      Hapus(daftarTransaksi_0905, ref jumlahTransaksi_0905, i_0905);
+    {
+      if (konfirmasi("Yakin hapus"))
+      {
+        for (int i = indeks_0905; i < jumlahTransaksi_0905 - 1; i++)
+        {
+          daftarTransaksi_0905[i] = daftarTransaksi_0905[i + 1];
+        }
+        jumlahTransaksi_0905--;
+        Console.WriteLine("Data berhasil dihapus.");
+      }
+    }
     else
-      CetakTransaksi(daftarTransaksi_0905[i_0905]);
+    {
+      Console.WriteLine("Aksi tidak tersedia.");
+    }
   }
 
-  static double HitungPendapatan()
+  // Menjumlahkan total semua transaksi
+  static double hitungPendapatan()
   {
     double pendapatan_0905 = 0;
-    for (int i_0905 = 0; i_0905 < jumlahTransaksi_0905; i_0905++)
-      pendapatan_0905 += daftarTransaksi_0905[i_0905].total_0905;
+    for (int i = 0; i < jumlahTransaksi_0905; i++)
+    {
+      pendapatan_0905 += daftarTransaksi_0905[i].total_0905;
+    }
     return pendapatan_0905;
   }
 
-  static void Laporan()
+  static void laporan()
   {
-    Console.WriteLine("\n1. Seluruh transaksi\n2. Pendapatan\n3. Berdasarkan layanan\n4. Pengguna diskon");
-    switch (InputTeks("Pilih laporan"))
+    Console.WriteLine("\n1. Seluruh transaksi");
+    Console.WriteLine("2. Pendapatan");
+    Console.WriteLine("3. Berdasarkan layanan");
+    Console.WriteLine("4. Pengguna diskon");
+    switch (inputTeks("Pilih laporan"))
     {
       case "1":
-        TampilTransaksi("", false);
+        tampilTransaksi("", false);
         break;
       case "2":
-        Console.WriteLine($"Total pendapatan: Rp{HitungPendapatan():N0}");
+        Console.WriteLine("Total pendapatan: Rp" + hitungPendapatan().ToString("N0"));
         break;
       case "3":
-        TampilTransaksi(InputTeks("Nama layanan"), false);
+        tampilTransaksi(inputTeks("Nama layanan"), false);
         break;
       case "4":
-        TampilTransaksi("", true);
+        tampilTransaksi("", true);
         break;
       default:
         Console.WriteLine("Pilihan tidak tersedia.");
         break;
     }
-    Console.Write("Tekan Enter untuk kembali ke Dashboard...");
+    Console.Write("Tekan Enter untuk kembali...");
     Console.ReadLine();
   }
 }

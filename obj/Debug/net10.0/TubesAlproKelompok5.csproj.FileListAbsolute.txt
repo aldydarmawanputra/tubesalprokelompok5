@@ -12,3 +12,4 @@ C:\Aldy\ALDY-SI\TubesAlproKelompok5\obj\Debug\net10.0\refint\TubesAlproKelompok5
 C:\Aldy\ALDY-SI\TubesAlproKelompok5\obj\Debug\net10.0\TubesAlproKelompok5.pdb
 C:\Aldy\ALDY-SI\TubesAlproKelompok5\obj\Debug\net10.0\TubesAlproKelompok5.genruntimeconfig.cache
 C:\Aldy\ALDY-SI\TubesAlproKelompok5\obj\Debug\net10.0\ref\TubesAlproKelompok5.dll
+C:\Aldy\ALDY-SI\TubesAlproKelompok5\obj\Debug\net10.0\TubesAlproKelompok5.sourcelink.json
